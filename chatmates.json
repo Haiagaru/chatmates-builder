@@ -1,6 +1,9 @@
 {
   "upstream": "areteruhiro/Haiagaru-Morphe",
   "monitor_since": "2026-11-14T06:11:02Z",
+  "excluded_upstream_tags": [
+    "1.80.0-dev.3"
+  ],
   "app_name": "ChatMate's",
   "package_name": "io.github.haiagaru.chatmates",
   "version_code": 2147483647,
@@ -8,10 +11,10 @@
   "signer_sha256": "f069e7c85239f2e07f721e8938282f7ed14c9fb5b5fead0884fb2e9de2cbef60",
   "source_release": "source-apks",
   "cli": {
-    "repository": "MorpheApp/morphe-cli",
-    "tag": "v2.1.1",
-    "asset": "morphe-desktop-2.1.1-all.jar",
-    "sha256": "3a2efefd567b44dde15971a58d5aa649a32aba30781d3400dc08d688c720168f"
+    "repository": "MorpheApp/morphe-desktop",
+    "tag": "v2.7.0",
+    "asset": "morphe-desktop-2.7.0-all.jar",
+    "sha256": "7d6a28a58bd772f80646f6c4aa3bf5fae7836ded0702705750a5bd5d6144b583"
   },
   "patches": {
     "base": [

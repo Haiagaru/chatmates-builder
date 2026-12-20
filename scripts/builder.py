@@ -243,11 +243,15 @@ def output(name: str, value):
 
 def discover(channel: str):
     upstream = []
+    excluded_tags = set(CONFIG.get("excluded_upstream_tags", []))
     # Always seed the latest official bundle. Afterwards include every release
     # published since setup, including multiple releases between scheduled runs.
     stable = None
     for release in releases(CONFIG["upstream"]):
         if release["draft"]:
+            continue
+        if release["tag_name"] in excluded_tags:
+            print(f"Skipping excluded upstream release: {release['tag_name']}")
             continue
         if not release["prerelease"] and (stable is None or release["published_at"] > stable["published_at"]):
             stable = release

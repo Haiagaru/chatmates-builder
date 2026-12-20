@@ -29,6 +29,7 @@ GitHub Actions が **5分間隔**で `areteruhiro/Haiagaru-Morphe` の GitHub Re
 - 初回は最新の正式リリースをビルドします。
 - `chatmates.json` の `monitor_since` 以降に公開された正式版・プレリリースを、それぞれ検知してビルドします。同じ確認間隔内の複数リリースも対象です。
 - Release 公開後に MPP がアップロードされた場合も、次回確認で対象にします。
+- `chatmates.json` の `excluded_upstream_tags` にある版は、自動検知・再ビルドの対象外です。
 - パッチ配布ファイルの差し替え、構成変更も識別し、既に成功・公開した同じ構成は再ビルドしません。
 - 対象の全APK（画像判定対応版は48 APK）が成功した場合に Release を公開します。途中の失敗は次回確認で再試行します。プレリリースは出力側も Pre-release とします。
 - 未完成の Draft、MPP のない Release はビルドしません。
@@ -47,7 +48,7 @@ GitHub Actions が **5分間隔**で `areteruhiro/Haiagaru-Morphe` の GitHub Re
 
 設定は [`chatmates.json`](chatmates.json)、処理は [`scripts/builder.py`](scripts/builder.py) にあります。Morphe CLI は版と SHA-256 を固定し、元APKも SHA-256 を照合します。Release に `SHA256SUMS` と `build-191.json` / `build-226.json` / `build-242.json` を添付し、パッチ、CLI、元APK、構成、ビルドコミット、署名証明書を記録します。
 
-元APKは `source-apks` Release の Assets から取得します。この Release はビルド済みアプリの最新版には指定しません。APK を変更する場合は元ファイルと設定の SHA-256 を一緒に更新します。
+Morphe Desktop CLI は安定版 `v2.7.0` を SHA-256 固定で使用します。元APKは `source-apks` Release の Assets から取得します。この Release はビルド済みアプリの最新版には指定しません。APK を変更する場合は元ファイルと設定の SHA-256 を一緒に更新します。
 
 ## 管理者向け
 
